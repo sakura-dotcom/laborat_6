@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Grid Layout</title>
+<style>
+ body {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ min-height: 100vh;
+ margin: 0;
+ font-family: Arial, sans-serif;
+ background-color: #f5f5f5;
+ }
+ /* Контейнер сетки */
+ .grid-container {
+ display: grid;
+ grid-template-columns: 1fr 1fr; /*первая строка чисто 2 колонки*/
+ grid-template-rows: auto auto auto auto; /* 4 строки в нашем доке*/
+ grid-template-areas:  /* имена переменных*/
+  "wide full"
+  "bottom bottom"
+  "big ."
+  ". footer";
+ gap: 10px;
+ width: 90%;
+ max-width: 1200px;
+ }
+ /* Цветные элементы сетки с именованными областями */
+ .item1 { grid-area: wide; background-color: #A1E8AF; }
+ .item2 { grid-area: full; background-color: #FFE156; }
+ .item3 { grid-area: bottom; background-color: #FF9F1C; }
+ .item4 { 
+   grid-area: big; 
+   background-color: #FFB6B9; 
+   aspect-ratio: 1/1; /* Делаем блок квадратным */
+   width: 100%;
+   max-width: 300px; /* Ограничиваем максимальный размер */
+ }
+ .item5 { 
+   grid-area: footer; 
+   background-color: #4D96FF; 
+   justify-self: end; /* Выравниваем по правому краю */
+   width: auto;
+   padding: 10px 20px;
+   font-size: 1em;
+ }
+
+ /* Оформление элементов сетки */
+ .grid-item {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: white;
+ font-size: 1.5em;
+ font-weight: bold;
+ border-radius: 8px;
+ padding: 20px;
+ min-height: 60px;
+ }
+</style>
+</head>
+<body>
+<div class="grid-container">
+ <div class="grid-item item1">Широкий блок</div>
+ <div class="grid-item item2">Во всю ширину</div>
+ <div class="grid-item item3">Нижний блок</div>
+ <div class="grid-item item4">Большой блок</div>
+ <div class="grid-item item5">Футер</div>
+</div>
+</body>
+</html>
